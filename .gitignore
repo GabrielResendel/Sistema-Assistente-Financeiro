@@ -47,4 +47,101 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+# =========================
+# Arquivos do sistema
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Build e compilação
+# =========================
+bin/
+obj/
+out/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Arquivos temporários
+# =========================
+*.tmp
+*.temp
+*.bak
+
+# =========================
+# Rider / JetBrains
+# =========================
+.idea/
+
+# =========================
+# Arquivos de configuração sensíveis
+# =========================
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+
+# =========================
+# Entity Framework
+# =========================
+Migrations/*.csproj
+__EFMigrationsHistory
+
+# =========================
+# Banco de dados local
+# =========================
+*.mdf
+*.ldf
+
+# =========================
+# Publicações
+# =========================
+publish/
+wwwroot/dist/
+
+# =========================
+# Node / Frontend (se usar)
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Testes
+# =========================
+TestResults/
+
+# =========================
+# Docker (se usar no futuro)
+# =========================
+docker-compose.override.yml
+
+# =========================
+# Arquivos gerados automaticamente
+# =========================
+*.cache
+*.generated.cs
+
+# =========================
+# Backup
+# =========================
+*.zip
+*.rar
+*.7z
+
+
 
