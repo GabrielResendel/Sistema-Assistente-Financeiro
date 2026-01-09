@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FinaceAssistWeb.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : AuthenticatedController
     {
         private readonly ILogger<HomeController> _logger;
 
@@ -15,6 +15,11 @@ namespace FinaceAssistWeb.Controllers
 
         public IActionResult Index()
         {
+            var userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+                return RedirectToAction("Login", "Auth");
+
             return View();
         }
 

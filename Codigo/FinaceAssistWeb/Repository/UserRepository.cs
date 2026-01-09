@@ -26,5 +26,6 @@ namespace FinaceAssistWeb.Repository
             return await _context.Users
             .FirstOrDefaultAsync(u => u.Email == email);
         }
+
     }
 }

@@ -41,6 +41,7 @@ namespace FinaceAssistWeb.Service
                 {
                     Username = dto.Username,
                     Email = dto.Email,
+                    CreatedAt = DateTime.Now
                 
                 };
                 user.Password = _passwordHasher.HashPassword(user, dto.Password);

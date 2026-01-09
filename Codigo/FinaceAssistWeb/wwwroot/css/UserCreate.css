@@ -1,0 +1,209 @@
+﻿/* Tema Cofre - estilos específicos da tela de cadastro */
+
+body.vault-body {
+  background: radial-gradient(circle at 20% 20%, #1f2a3a, #0f1624 55%);
+  min-height: 100vh;
+}
+
+.vault-page {
+  min-height: 100vh;
+}
+
+.vault-container {
+  background: linear-gradient(145deg, #1b2635, #0f1826);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vault-container::before,
+.vault-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.vault-container::before {
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1), transparent 40%);
+  opacity: 0.5;
+}
+
+.vault-container::after {
+  background: radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.15), transparent 35%);
+  opacity: 0.4;
+}
+
+.vault-door {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2f3b4d 0%, #141c29 60%, #0c111b 100%);
+  border: 8px solid #1f2c3f;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4), 0 10px 25px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+
+.vault-dial {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1c2636 0%, #0d1320 70%);
+  border: 6px solid #222f42;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.vault-handle {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: #d4af37;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.vault-addon {
+  background: #0f1826;
+  color: #f1f1f1;
+  border-color: rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+}
+
+.vault-input {
+  background: #101a2b;
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.vault-input:focus {
+  background: #162238;
+  color: #fff;
+  border-color: #f4c95d;
+  box-shadow: 0 0 0 0.2rem rgba(244, 201, 93, 0.2);
+}
+
+.vault-dial-input {
+  letter-spacing: 0.28em;
+}
+
+.vault-btn {
+  border: none;
+  box-shadow: 0 10px 25px rgba(244, 201, 93, 0.35);
+}
+
+.vault-btn:active {
+  transform: translateY(1px);
+}
+
+.vault-text-secondary {
+  color: #b3bed2 !important;
+}
+
+.vault-container .alert {
+  background-color: rgba(255, 77, 79, 0.1);
+  color: #ffb3b3;
+  border-color: rgba(255, 77, 79, 0.2);
+}
+/* Tema Cofre */
+.vault-page {
+    background: radial-gradient(circle at 20% 20%, #1f2a3a, #0f1624 55%);
+    min-height: calc(100vh - 120px);
+}
+
+.vault-container {
+    background: linear-gradient(145deg, #1b2635, #0f1826);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .vault-container::before,
+    .vault-container::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 24px;
+        pointer-events: none;
+    }
+
+    .vault-container::before {
+        background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1), transparent 40%);
+        opacity: 0.5;
+    }
+
+    .vault-container::after {
+        background: radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.15), transparent 35%);
+        opacity: 0.4;
+    }
+
+.vault-door {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #2f3b4d 0%, #141c29 60%, #0c111b 100%);
+    border: 8px solid #1f2c3f;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4), 0 10px 25px rgba(0, 0, 0, 0.45);
+    position: relative;
+}
+
+.vault-dial {
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1c2636 0%, #0d1320 70%);
+    border: 6px solid #222f42;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.vault-handle {
+    position: absolute;
+    inset: 38%;
+    border-radius: 50%;
+    background: #d4af37;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.vault-addon {
+    background: #0f1826;
+    color: #f1f1f1;
+    border-color: rgba(255, 255, 255, 0.1);
+    font-weight: 700;
+}
+
+.vault-input {
+    background: #101a2b;
+    color: #f5f5f5;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+    .vault-input:focus {
+        background: #162238;
+        color: #fff;
+        border-color: #f4c95d;
+        box-shadow: 0 0 0 0.2rem rgba(244, 201, 93, 0.2);
+    }
+
+.vault-dial-input {
+    letter-spacing: 0.28em;
+}
+
+.vault-btn {
+    border: none;
+    box-shadow: 0 10px 25px rgba(244, 201, 93, 0.35);
+}
+
+    .vault-btn:active {
+        transform: translateY(1px);
+    }
+
+.text-secondary {
+    color: #b3bed2 !important;
+}
+
+.vault-container .alert {
+    background-color: rgba(255, 77, 79, 0.1);
+    color: #ffb3b3;
+    border-color: rgba(255, 77, 79, 0.2);
+}

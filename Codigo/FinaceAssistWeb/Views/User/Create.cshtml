@@ -1,31 +1,87 @@
-﻿@model FinaceAssistWeb.DTO.UserDTO
-
-<h2>Cadastro</h2>
-
-<form asp-action="Create" method="post">
-    @Html.AntiForgeryToken()
-
-    <div>
-        <label asp-for="Username"></label>
-        <input asp-for="Username" />
-        <span asp-validation-for="Username" class="text-danger"></span>
-    </div>
-
-    <div>
-        <label asp-for="Email"></label>
-        <input asp-for="Email" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-
-    <div>
-        <label asp-for="Password"></label>
-        <input asp-for="Password" type="password" />
-        <span asp-validation-for="Password" class="text-danger"></span>
-    </div>
-
-    <button type="submit">Cadastrar</button>
-</form>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+@model FinaceAssistWeb.DTO.UserDTO
+@{
+    Layout = null;
+    ViewData["Title"] = "Cadastro";
 }
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - FinaceAssistWeb</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/userCreate.css" asp-append-version="true" />
+</head>
+<body class="vault-body">
+    <div class="vault-page d-flex align-items-center py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+                    <div class="vault-container shadow-lg p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <div class="vault-door mx-auto mb-3">
+                                <div class="vault-dial"></div>
+                                <div class="vault-handle"></div>
+                            </div>
+                            <h1 class="h3 mb-1 text-light">Criar Nova Conta</h1>
+                            <p class="vault-text-secondary mb-0">Insira os dados para criar seu acesso</p>
+                        </div>
+
+                        <form id="vault-form" asp-action="Create" method="post" novalidate>
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="Username" class="form-label text-light">Insira seu nome:</label>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text">Nome</span>
+                                    <input asp-for="Username" class="form-control vault-input" placeholder="Ex: João da Silva" />
+                                </div>
+                                <span asp-validation-for="Username" class="text-warning small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label text-light">
+                                    Insira seu Email:
+                                </label>
+
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text">Email</span>
+                                    <input asp-for="Email" class="form-control vault-input" placeholder="Ex: nome123@@email.com" />
+                                </div>
+
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="Password" class="form-label text-light">Digite sua senha:</label>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text vault-addon">*</span>
+                                    <input asp-for="Password" type="password" class="form-control vault-input vault-dial-input" placeholder="••••••" />
+                                </div>
+                                <span asp-validation-for="Password" class="text-warning small"></span>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                <button id="vault-submit" type="submit" class="btn btn-warning btn-lg fw-bold vault-btn">
+                                    <span id="vault-submit-spinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                                    Criar Conta
+                                </button>
+                                <p class="text-center vault-text-secondary small mb-0">Seus dados são guardados com segurança.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/userCreate.js" asp-append-version="true"></script>
+</body>
+</html>
