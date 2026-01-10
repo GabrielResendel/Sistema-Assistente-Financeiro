@@ -5,6 +5,7 @@ using FinaceAssistWeb.Service.Interface;
 using FinaceAssistWeb.Repository.Interface;
 using FinaceAssistWeb.Models;
 using Microsoft.AspNetCore.Identity;
+using System.Data;
 namespace FinaceAssistWeb.Service
 {
     public class UserService : IUserService
@@ -15,6 +16,15 @@ namespace FinaceAssistWeb.Service
         {
             _userRepository = userRepository;
             _passwordHasher = new PasswordHasher<User>();
+        }
+        public async Task<User> GetById(int userid)
+        {
+            if(userid == null)
+            {
+               throw new Exception("Usuario nao encontrado");
+            }
+            
+            return await _userRepository.GetById(userid);
         }
         public async Task CreateUser(UserDTO dto)
         {

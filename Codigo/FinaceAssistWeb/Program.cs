@@ -17,6 +17,8 @@ builder.Services.AddSession();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
+builder.Services.AddScoped<IRevenuesRepository, RevenuesRepository>();
+builder.Services.AddScoped<IRevenuesService, RevenuesService>();
 
 var app = builder.Build();
 

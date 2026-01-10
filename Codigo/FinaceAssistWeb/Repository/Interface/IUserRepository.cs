@@ -6,5 +6,6 @@ namespace FinaceAssistWeb.Repository.Interface
     {
         Task CreateUser(User user);
         Task<User?> GetEmail(string email);
+        Task<User?> GetById(int id);
     }
 }

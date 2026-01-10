@@ -62,6 +62,7 @@ namespace FinaceAssistWeb.Controllers
                     return View(dto);
                 }
                 HttpContext.Session.SetInt32("UserId", user.Id);
+                HttpContext.Session.SetString("UserName", user.Username);
 
                 return RedirectToAction("Index", "Home");
 

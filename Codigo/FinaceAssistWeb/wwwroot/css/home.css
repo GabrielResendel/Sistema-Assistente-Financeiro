@@ -1,0 +1,150 @@
+body.vault-body {
+  background: radial-gradient(circle at 20% 20%, #1f2a3a, #0f1624 55%);
+  min-height: 100vh;
+}
+
+.layout-shell {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1b2635, #0f1826);
+}
+
+/* Blocos visuais baseados no tema cofre (independentes do userCreate.css) */
+.vault-container {
+  background: linear-gradient(145deg, #1b2635, #0f1826);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  color: #f5f5f5;
+}
+
+.vault-container::before,
+.vault-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.vault-container::before {
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1), transparent 40%);
+  opacity: 0.4;
+}
+
+.vault-container::after {
+  background: radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.12), transparent 35%);
+  opacity: 0.3;
+}
+
+.vault-text-secondary {
+  color: #b3bed2 !important;
+}
+
+.layout-shell {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.side-menu {
+  width: 240px;
+  background: #0f1826;
+  color: #f5f5f5;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease;
+  transform: translateX(-100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1040;
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.menu-open .side-menu {
+  transform: translateX(0);
+}
+
+.side-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.side-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  color: #dfe6f5;
+  text-decoration: none;
+  background: transparent;
+}
+
+.side-link.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.submenu {
+  display: none;
+}
+
+.submenu.open {
+  display: block;
+}
+
+.submenu-toggle {
+  border: none;
+  background: transparent;
+  text-align: left;
+  color: #dfe6f5;
+}
+
+.submenu-toggle .caret {
+  transition: transform 0.2s ease;
+}
+
+.submenu-toggle.active .caret {
+  transform: rotate(90deg);
+}
+
+.side-link:hover,
+.side-link.active {
+  background: rgba(244, 201, 93, 0.15);
+  color: #fff;
+}
+
+.topbar {
+  background: rgba(12, 17, 27, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.page-content {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #1b2635, #0f1826);
+  flex: 1 1 auto;
+}
+
+.menu-open .page-content {
+  margin-left: 240px;
+}
+
+.metric-card {
+  background: #0f1826;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.metric-card .card-body {
+  color: #f5f5f5;
+}
+
+#pie-flow {
+  max-width: 320px;
+  max-height: 320px;
+  margin: 0 auto;
+}
+
+@media (max-width: 991px) {
+  .menu-open .page-content {
+    margin-left: 0;
+  }
+}
+

@@ -1,8 +1,143 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    Layout = null;
+    ViewData["Title"] = "Home";
+    var userName = ViewBag.UserName ?? "Usuário";
+    var userId = Context.Session.GetInt32("UserId") ?? 0;
+    var totalEntradas = (decimal)(ViewBag.TotalEntradas ?? 0m);
+    var totalSaidas = (decimal)(ViewBag.TotalSaidas ?? 0m);
 }
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - FinaceAssistWeb</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+</head>
+<body class="vault-body">
+    <div class="layout-shell d-flex">
+        <nav id="side-menu" class="side-menu">
+            <div class="side-header d-flex align-items-center justify-content-between px-3 py-3">
+                <span class="fw-bold text-light">Finace Menu</span>
+                <button class="btn btn-sm btn-outline-light" id="menu-close" aria-label="Fechar menu">×</button>
+            </div>
+            <ul class="list-unstyled px-2">
+                <li class="mb-2">
+                    <a class="side-link active d-flex align-items-center" href="#">
+                        <span class="me-2">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <button class="side-link w-100 d-flex align-items-center justify-content-between submenu-toggle" data-target="#submenu-lancamentos">
+                        <span><span class="me-2">📑</span> Lançamentos</span>
+                        <span class="caret">▸</span>
+                    </button>
+                    <ul id="submenu-lancamentos" class="submenu list-unstyled ps-3 mt-2">
+                        <li class="mb-1">
+                            <a class="side-link d-flex align-items-center" asp-controller="Revenues" asp-action="Index" asp-route-userId="@userId">
+                                <span class="me-2">➕</span> Receitas
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="side-link d-flex align-items-center disabled" href="#">
+                                <span class="me-2">➖</span> Despesas (em breve)
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+        <div class="page-content flex-grow-1">
+            <header class="topbar d-flex align-items-center justify-content-between px-3 px-md-4 py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-light d-inline-flex align-items-center" id="menu-toggle" aria-label="Abrir menu">☰</button>
+                    <span class="fw-bold text-light">Finace Assistent</span>
+                </div>
+                <div class="text-light">
+                    <small class="text-secondary d-block">Logado como</small>
+                    <span class="fw-semibold">@userName</span>
+                </div>
+            </header>
+
+            <main class="p-3 p-md-4">
+                <div class="vault-container shadow-lg p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div>
+                            <h2 class="h4 text-light mb-1">Dashboard</h2>
+                            <p class="vault-text-secondary mb-0">Visão geral rápida do seu cofre financeiro.</p>
+                        </div>
+                        <span class="badge bg-warning text-dark">Atualizado</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6 col-lg-6">
+                            <div class="card metric-card">
+                                <div class="card-body">
+                                    <p class="text-uppercase small text-secondary mb-1">Entradas</p>
+                                    <h3 class="mb-0 text-light">R$ @totalEntradas.ToString("N2")</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-6">
+                            <div class="card metric-card">
+                                <div class="card-body">
+                                    <p class="text-uppercase small text-secondary mb-1">Saídas</p>
+                                    <h3 class="mb-0 text-light">R$ @totalSaidas.ToString("N2")</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-3">
+                        <div class="col-12 col-lg-5 col-xl-4">
+                            <div class="card metric-card h-100">
+                                <div class="card-body">
+                                    <p class="text-uppercase small text-secondary mb-1">Resumo</p>
+                                    <h5 class="text-light mb-3">Entradas vs Saídas</h5>
+                                    <div class="ratio ratio-1x1">
+                                        <canvas id="pie-flow"
+                                            data-entradas="@totalEntradas"
+                                            data-saidas="@totalSaidas"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/home.js" asp-append-version="true"></script>
+    <script>
+        (() => {
+            const ctx = document.getElementById('pie-flow');
+            if (!ctx) return;
+            const entradas = parseFloat(ctx.dataset.entradas || '0');
+            const saidas = parseFloat(ctx.dataset.saidas || '0');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Entradas', 'Saídas'],
+                    datasets: [{
+                        data: [entradas, saidas],
+                        backgroundColor: ['#f4c95d', '#6c757d']
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { labels: { color: '#f5f5f5' } }
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
