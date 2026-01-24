@@ -16,6 +16,15 @@ namespace FinaceAssistWeb.Data
         public DbSet<UserComplement> UserComplements { get; set; }
         public DbSet<FixedExpenses> FixedExpense { get; set; }
         public DbSet<Revenues> Revenue { get; set; }
-
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Category>()
+                .HasOne(c => c.User)
+                .WithMany(u => u.Categories)
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
+
+    }
+
 }

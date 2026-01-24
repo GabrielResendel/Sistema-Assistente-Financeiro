@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
 </head>
 <body class="vault-body">
     <div class="layout-shell d-flex">
@@ -30,6 +31,11 @@
                     </a>
                 </li>
                 <li class="mb-2">
+                    <a class="side-link d-flex align-items-center" asp-controller="Category" asp-action="Index">
+                        <span class="me-2">🏷️</span> Categorias
+                    </a>
+                </li>
+                <li class="mb-2">
                     <button class="side-link w-100 d-flex align-items-center justify-content-between submenu-toggle active" data-target="#submenu-lancamentos">
                         <span><span class="me-2">📑</span> Lançamentos</span>
                         <span class="caret">▸</span>
@@ -41,8 +47,8 @@
                             </a>
                         </li>
                         <li class="mb-1">
-                            <a class="side-link d-flex align-items-center disabled" href="#">
-                                <span class="me-2">➖</span> Despesas (em breve)
+                            <a class="side-link d-flex align-items-center" asp-controller="Expenses" asp-action="Index" asp-route-userId="@userId">
+                                <span class="me-2">➖</span> Despesas
                             </a>
                         </li>
                     </ul>
@@ -76,8 +82,20 @@
 
                         <div class="row g-3">
                             <div class="col-12 col-md-6">
-                                <label asp-for="CategoryId" class="form-label text-light">Categoria (ID)</label>
-                                <input asp-for="CategoryId" type="number" class="form-control" placeholder="Ex: 1" />
+                                <label asp-for="CategoryId" class="form-label text-light">Categoria</label>
+                                <div class="input-group">
+                                    <select asp-for="CategoryId" class="form-select category-select" data-placeholder="Selecione a categoria">
+                                        <option value="">Selecione...</option>
+                                        @if (ViewBag.Categories != null)
+                                        {
+                                            foreach (var cat in (IEnumerable<FinaceAssistWeb.Models.Category>)ViewBag.Categories)
+                                            {
+                                                <option value="@cat.Id">@cat.Name</option>
+                                            }
+                                        }
+                                    </select>
+                                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#newCategoryModal">Nova</button>
+                                </div>
                                 <span asp-validation-for="CategoryId" class="text-warning small"></span>
                             </div>
                             <div class="col-12 col-md-6">
@@ -112,9 +130,73 @@
         </div>
     </div>
 
+    <div class="modal fade" id="newCategoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nova Categoria</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="new-category-form" method="post" action="@Url.Action("CreateAjax", "Category")">
+                        @Html.AntiForgeryToken()
+                        <div id="new-category-error" class="alert alert-danger d-none" role="alert"></div>
+                        <div class="mb-3">
+                            <label class="form-label">Nome</label>
+                            <input name="Name" class="form-control" placeholder="Ex: Salário" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descrição</label>
+                            <textarea name="Description" class="form-control" rows="3" placeholder="Opcional"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-warning fw-bold">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/home.js" asp-append-version="true"></script>
+    <script>
+        $(function () {
+            $('.category-select').select2({ width: '100%' });
+        });
+
+        (() => {
+            const form = document.getElementById('new-category-form');
+            const errorBox = document.getElementById('new-category-error');
+            if (!form) return;
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errorBox.classList.add('d-none');
+
+                const resp = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                const data = await resp.json();
+                if (!data.success) {
+                    errorBox.textContent = data.message || 'Erro ao criar categoria';
+                    errorBox.classList.remove('d-none');
+                    return;
+                }
+
+                const option = new Option(data.name, data.id, true, true);
+                $('.category-select').append(option).trigger('change');
+                form.reset();
+                const modalEl = document.getElementById('newCategoryModal');
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                modal.hide();
+            });
+        })();
+    </script>
 </body>
 </html>

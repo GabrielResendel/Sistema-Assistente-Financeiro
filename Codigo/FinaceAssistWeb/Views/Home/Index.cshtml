@@ -30,6 +30,11 @@
                     </a>
                 </li>
                 <li class="mb-2">
+                    <a class="side-link d-flex align-items-center" asp-controller="Category" asp-action="Index">
+                        <span class="me-2">🏷️</span> Categorias
+                    </a>
+                </li>
+                <li class="mb-2">
                     <button class="side-link w-100 d-flex align-items-center justify-content-between submenu-toggle" data-target="#submenu-lancamentos">
                         <span><span class="me-2">📑</span> Lançamentos</span>
                         <span class="caret">▸</span>
@@ -41,8 +46,8 @@
                             </a>
                         </li>
                         <li class="mb-1">
-                            <a class="side-link d-flex align-items-center disabled" href="#">
-                                <span class="me-2">➖</span> Despesas (em breve)
+                            <a class="side-link d-flex align-items-center" asp-controller="Expenses" asp-action="Index" asp-route-userId="@userId">
+                                <span class="me-2">➖</span> Despesas
                             </a>
                         </li>
                     </ul>

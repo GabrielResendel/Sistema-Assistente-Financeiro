@@ -1,0 +1,111 @@
+@model FinaceAssistWeb.Models.Category
+@using Microsoft.AspNetCore.Http
+@{
+    Layout = null;
+    ViewData["Title"] = "Nova Categoria";
+    var userName = ViewBag.UserName ?? "Usuário";
+    var userId = Context.Session.GetInt32("UserId") ?? 0;
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - FinaceAssistWeb</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+</head>
+<body class="vault-body">
+    <div class="layout-shell d-flex">
+        <nav id="side-menu" class="side-menu">
+            <div class="side-header d-flex align-items-center justify-content-between px-3 py-3">
+                <span class="fw-bold text-light">Finace Menu</span>
+                <button class="btn btn-sm btn-outline-light" id="menu-close" aria-label="Fechar menu">×</button>
+            </div>
+            <ul class="list-unstyled px-2">
+                <li class="mb-2">
+                    <a class="side-link d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                        <span class="me-2">🏠</span> Dashboard
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="side-link d-flex align-items-center active" asp-controller="Category" asp-action="Index">
+                        <span class="me-2">🏷️</span> Categorias
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <button class="side-link w-100 d-flex align-items-center justify-content-between submenu-toggle" data-target="#submenu-lancamentos">
+                        <span><span class="me-2">📑</span> Lançamentos</span>
+                        <span class="caret">▸</span>
+                    </button>
+                    <ul id="submenu-lancamentos" class="submenu list-unstyled ps-3 mt-2">
+                        <li class="mb-1">
+                            <a class="side-link d-flex align-items-center" asp-controller="Revenues" asp-action="Index" asp-route-userId="@userId">
+                                <span class="me-2">➕</span> Receitas
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="side-link d-flex align-items-center" asp-controller="Expenses" asp-action="Index" asp-route-userId="@userId">
+                                <span class="me-2">➖</span> Despesas
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="page-content flex-grow-1">
+            <header class="topbar d-flex align-items-center justify-content-between px-3 px-md-4 py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-light d-inline-flex align-items-center" id="menu-toggle" aria-label="Abrir menu">☰</button>
+                    <span class="fw-bold text-light">Finace Assistent</span>
+                </div>
+                <div class="text-light">
+                    <small class="text-secondary d-block">Logado como</small>
+                    <span class="fw-semibold">@userName</span>
+                </div>
+            </header>
+
+            <main class="p-3 p-md-4">
+                <div class="vault-container shadow-lg p-4">
+                    <div class="mb-4">
+                        <h2 class="h4 text-light mb-1">Nova Categoria</h2>
+                        <p class="vault-text-secondary mb-0">Crie categorias para organizar seus lançamentos.</p>
+                    </div>
+
+                    <form asp-action="Create" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="UserId" value="@userId" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label asp-for="Name" class="form-label text-light">Nome</label>
+                                <input asp-for="Name" class="form-control" placeholder="Ex: Salário" />
+                                <span asp-validation-for="Name" class="text-warning small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Description" class="form-label text-light">Descrição</label>
+                                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Opcional"></textarea>
+                                <span asp-validation-for="Description" class="text-warning small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end mt-4">
+                            <a class="btn btn-outline-light" asp-controller="Category" asp-action="Index">Cancelar</a>
+                            <button type="submit" class="btn btn-warning fw-bold">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/home.js" asp-append-version="true"></script>
+</body>
+</html>
+

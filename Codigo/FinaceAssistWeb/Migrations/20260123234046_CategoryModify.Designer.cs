@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FinaceAssistWeb.Migrations
 {
     [DbContext(typeof(ContextDb))]
-    [Migration("20260105004639_AddDateUser")]
-    partial class AddDateUser
+    [Migration("20260123234046_CategoryModify")]
+    partial class CategoryModify
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -34,14 +34,18 @@ namespace FinaceAssistWeb.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Categories");
                 });
@@ -157,6 +161,9 @@ namespace FinaceAssistWeb.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -190,6 +197,17 @@ namespace FinaceAssistWeb.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UserComplements");
+                });
+
+            modelBuilder.Entity("FinaceAssistWeb.Models.Category", b =>
+                {
+                    b.HasOne("FinaceAssistWeb.Models.User", "User")
+                        .WithMany("Categories")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("FinaceAssistWeb.Models.Expenses", b =>
@@ -250,6 +268,11 @@ namespace FinaceAssistWeb.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("FinaceAssistWeb.Models.User", b =>
+                {
+                    b.Navigation("Categories");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,4 +1,4 @@
-using FinaceAssistWeb.Data;
+﻿using FinaceAssistWeb.Data;
 using FinaceAssistWeb.Repository;
 using FinaceAssistWeb.Repository.Interface;
 using FinaceAssistWeb.Service;
@@ -14,12 +14,18 @@ builder.Services.AddDbContext<ContextDb>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.")));
 
 builder.Services.AddSession();
+//repository
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IRevenuesRepository, RevenuesRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IExpensesRepository, ExpensesRepository>();
+
+//service
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
-builder.Services.AddScoped<IRevenuesRepository, RevenuesRepository>();
 builder.Services.AddScoped<IRevenuesService, RevenuesService>();
-
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IExpensesService, ExpensesService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

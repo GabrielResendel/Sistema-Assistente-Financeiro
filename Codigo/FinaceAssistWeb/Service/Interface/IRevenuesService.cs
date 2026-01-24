@@ -7,7 +7,7 @@ namespace FinaceAssistWeb.Service.Interface
     {
         Task CreateRevenues (RevenuesDTO dto);
         Task<List<Revenues>> GetAllRevenuesByUserId(int userId);
-        Task EditRevenues (RevenuesDTO dto);
+        Task EditRevenues (RevenuesDTO dto, int Id, int UserId);
         Task<Revenues?> GetRevenuesById(int id, int userId);
         Task DeleteRevenues (int userId, int revenuesId);
     }

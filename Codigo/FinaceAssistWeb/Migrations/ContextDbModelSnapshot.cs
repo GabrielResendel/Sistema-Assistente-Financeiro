@@ -31,14 +31,18 @@ namespace FinaceAssistWeb.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Categories");
                 });
@@ -192,6 +196,17 @@ namespace FinaceAssistWeb.Migrations
                     b.ToTable("UserComplements");
                 });
 
+            modelBuilder.Entity("FinaceAssistWeb.Models.Category", b =>
+                {
+                    b.HasOne("FinaceAssistWeb.Models.User", "User")
+                        .WithMany("Categories")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("FinaceAssistWeb.Models.Expenses", b =>
                 {
                     b.HasOne("FinaceAssistWeb.Models.Category", "Category")
@@ -250,6 +265,11 @@ namespace FinaceAssistWeb.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("FinaceAssistWeb.Models.User", b =>
+                {
+                    b.Navigation("Categories");
                 });
 #pragma warning restore 612, 618
         }
