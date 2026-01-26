@@ -1,4 +1,4 @@
-body.vault-body {
+﻿body.vault-body {
   background: radial-gradient(circle at 20% 20%, #1f2a3a, #0f1624 55%);
   min-height: 100vh;
 }
@@ -146,5 +146,9 @@ body.vault-body {
   .menu-open .page-content {
     margin-left: 0;
   }
+}
+
+.chart-box {
+    height: 260px;
 }
 

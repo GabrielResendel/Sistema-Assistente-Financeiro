@@ -16,9 +16,19 @@ namespace FinaceAssistWeb.Controllers
             _categoryService = categoryService;
         }
 
-        public IActionResult Revenues()
+       
+
+        public async Task<IActionResult> Edit(int id)
         {
-            return View();
+            var userId = HttpContext.Session.GetInt32("UserId") ?? 0;
+            if (userId <= 0) return RedirectToAction("Login", "User");
+
+            var revenue = await _revenuesService.GetRevenuesById(id, userId);
+            if (revenue == null) return RedirectToAction("Index", new { userId });
+
+            ViewBag.UserName = HttpContext.Session.GetString("UserName") ?? "Usuário";
+            ViewBag.Categories = await _categoryService.GetByUserId(userId);
+            return View(revenue);
         }
 
         public async Task<IActionResult> RevenuesCreate()
@@ -92,15 +102,21 @@ namespace FinaceAssistWeb.Controllers
             return RedirectToAction("Index", new { userId });
         }
 
+       
+   
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateRevenue(RevenuesDTO dto, int id)
+        public async Task<IActionResult> Edit(RevenuesDTO dto, int id)
         {
             dto.UserId = HttpContext.Session.GetInt32("UserId") ?? 0;
-            if (dto.UserId == 0) return RedirectToAction("Login", "User");
+            if (dto.UserId <= 0) return RedirectToAction("Login", "User");
 
             if (!ModelState.IsValid)
+            {
+                ViewBag.UserName = HttpContext.Session.GetString("UserName") ?? "Usuário";
+                ViewBag.Categories = await _categoryService.GetByUserId(dto.UserId);
                 return View(dto);
+            }
 
             try
             {
@@ -111,6 +127,8 @@ namespace FinaceAssistWeb.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
+                ViewBag.UserName = HttpContext.Session.GetString("UserName") ?? "Usuário";
+                ViewBag.Categories = await _categoryService.GetByUserId(dto.UserId);
                 return View(dto);
             }
         }

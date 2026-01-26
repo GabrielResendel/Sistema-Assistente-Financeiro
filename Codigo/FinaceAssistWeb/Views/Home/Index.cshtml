@@ -61,9 +61,13 @@
                     <button class="btn btn-outline-light d-inline-flex align-items-center" id="menu-toggle" aria-label="Abrir menu">☰</button>
                     <span class="fw-bold text-light">Finace Assistent</span>
                 </div>
-                <div class="text-light">
-                    <small class="text-secondary d-block">Logado como</small>
-                    <span class="fw-semibold">@userName</span>
+
+                <div class="text-light d-flex align-items-center gap-3">
+                    <div class="text-end">
+                        <small class="text-secondary d-block">Logado como</small>
+                        <span class="fw-semibold">@userName</span>
+                    </div>
+                    <a class="btn btn-outline-light btn-sm" asp-controller="User" asp-action="Logout">Sair</a>
                 </div>
             </header>
 
@@ -102,11 +106,49 @@
                                 <div class="card-body">
                                     <p class="text-uppercase small text-secondary mb-1">Resumo</p>
                                     <h5 class="text-light mb-3">Entradas vs Saídas</h5>
-                                    <div class="ratio ratio-1x1">
+                                    <div class="chart-box">
                                         <canvas id="pie-flow"
-                                            data-entradas="@totalEntradas"
-                                            data-saidas="@totalSaidas"></canvas>
+                                                data-entradas="@totalEntradas"
+                                                data-saidas="@totalSaidas"></canvas>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-7 col-xl-8">
+                            <div class="card metric-card h-100">
+                                <div class="card-body">
+                                    <p class="text-uppercase small text-secondary mb-1">Top 5 Categorias</p>
+                                    <h5 class="text-light mb-3">Maiores gastos do mês</h5>
+
+                                    @if (ViewBag.TopCategorias != null && ViewBag.TopCategorias.Count > 0)
+                                    {
+                                        <ul class="list-group list-group-flush">
+                                            @foreach (var item in ViewBag.TopCategorias)
+                                            {
+                                                <li class="list-group-item bg-transparent text-light d-flex justify-content-between">
+                                                    <span>@item.Name</span>
+                                                    <strong>R$ @item.Total.ToString("N2")</strong>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-secondary mb-0">Sem despesas no mês atual.</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-3">
+                        <div class="col-12">
+                            <div class="card metric-card">
+                                <div class="card-body">
+                                    <p class="text-uppercase small text-secondary mb-1">Comparativo anual</p>
+                                    <h5 class="text-light mb-3">Entradas x Saídas (Jan-Dez)</h5>
+                                    <canvas id="bar-flow"></canvas>
                                 </div>
                             </div>
                         </div>
@@ -122,11 +164,21 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="~/js/home.js" asp-append-version="true"></script>
     <script>
-        (() => {
+        // gráfico pizza
+               document.addEventListener('DOMContentLoaded', () => {
             const ctx = document.getElementById('pie-flow');
-            if (!ctx) return;
-            const entradas = parseFloat(ctx.dataset.entradas || '0');
-            const saidas = parseFloat(ctx.dataset.saidas || '0');
+            if (!ctx || typeof Chart === 'undefined') return;
+
+            const parsePt = (v) => {
+                if (!v) return 0;
+                return parseFloat(v.toString().replace(/\./g, '').replace(',', '.'));
+            };
+
+            const entradas = parsePt(ctx.dataset.entradas);
+            const saidas = parsePt(ctx.dataset.saidas);
+
+
+
             new Chart(ctx, {
                 type: 'doughnut',
                 data: {
@@ -137,12 +189,50 @@
                     }]
                 },
                 options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
                     plugins: {
                         legend: { labels: { color: '#f5f5f5' } }
                     }
                 }
             });
-        })();
+        });
+
+        // gráfico barras
+        const entradasMes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.EntradasPorMes));
+        const saidasMes = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.SaidasPorMes));
+
+        const ctxBar = document.getElementById('bar-flow');
+        if (ctxBar) {
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+                    datasets: [
+                        {
+                            label: 'Entradas',
+                            data: entradasMes,
+                            backgroundColor: '#f4c95d'
+                        },
+                        {
+                            label: 'Saídas',
+                            data: saidasMes,
+                            backgroundColor: '#6c757d'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { labels: { color: '#f5f5f5' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#f5f5f5' } },
+                        y: { ticks: { color: '#f5f5f5' } }
+                    }
+                }
+            });
+        }
     </script>
 </body>
 </html>

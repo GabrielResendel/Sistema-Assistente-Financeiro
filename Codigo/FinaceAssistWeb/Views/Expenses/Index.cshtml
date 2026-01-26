@@ -1,4 +1,4 @@
-@model IEnumerable<FinaceAssistWeb.Models.Expenses>
+﻿@model IEnumerable<FinaceAssistWeb.Models.Expenses>
 @using Microsoft.AspNetCore.Http
 @{
     Layout = null;
@@ -86,6 +86,7 @@
                                     <th>Categoria</th>
                                     <th>Tipo</th>
                                     <th class="text-end">Valor</th>
+                                    <th class="text-end">Ações</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -96,9 +97,17 @@
                                         <tr>
                                             <td>@item.Date.ToString("dd/MM/yyyy")</td>
                                             <td>@item.Description</td>
-                                            <td>@item.CategoryId</td>
+                                            <td>@item.Category?.Name</td>
                                             <td>@item.TypeExit</td>
                                             <td class="text-end">R$ @item.Value.ToString("N2")</td>
+                                            <td class="text-end">
+                                                <a class="btn btn-sm btn-outline-light me-2" asp-controller="Expenses" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                                <form asp-controller="Expenses" asp-action="DeleteExpenses" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@item.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                                </form>
+                                            </td>
                                         </tr>
                                     }
                                 }

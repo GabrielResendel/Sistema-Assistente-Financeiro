@@ -37,10 +37,9 @@ namespace FinaceAssistWeb.Service
 
         public async Task DeleteRevenues(int userId, int revenuesId)
         {
-            var exist = _revenuesRepository.GetRevenuesById(revenuesId, userId);
+            var exist = await _revenuesRepository.GetRevenuesById(revenuesId, userId);
             if (exist == null) throw new Exception("Receita nao encontrada");
-
-            await _revenuesRepository.DeleteRevenues(exist.Result);
+            await _revenuesRepository.DeleteRevenues(exist);
         }
 
         public async Task EditRevenues(RevenuesDTO dto, int UserId , int id)
@@ -70,18 +69,11 @@ namespace FinaceAssistWeb.Service
             
         }
 
-        public Task<Revenues?> GetRevenuesById(int id, int userId)
+        public async Task<Revenues?> GetRevenuesById(int id, int userId)
         {
-            var exist = _revenuesRepository.GetRevenuesById(id, userId);
-
-            if (exist == null)
-            {
-                throw new Exception("Receita nao encontrada");
-            }
-            else
-            {
-                return _revenuesRepository.GetRevenuesById(id, userId);
-            }
+            var exist = await _revenuesRepository.GetRevenuesById(id, userId);
+            if (exist == null) throw new Exception("Receita nao encontrada");
+            return exist;
         }
     }
 }

@@ -37,6 +37,7 @@ namespace FinaceAssistWeb.Repository
         {
           return await _context.Revenue
                 .Where(r => r.UserId == userId)
+                .Include(r => r.Category)
                 .OrderByDescending(r => r.Date)
                 .ToListAsync();
         }

@@ -15,9 +15,31 @@ namespace FinaceAssistWeb.Controllers
             _categoryService = categoryService;
         }
 
-        public IActionResult Expenses()
+
+
+        public async Task<IActionResult> Edit(int id)
         {
-            return View();
+            var userId = HttpContext.Session.GetInt32("UserId") ?? 0;
+            if (userId <= 0) return RedirectToAction("Login", "User");
+
+            var expense = await _expensesService.GetById(id, userId);
+            if (expense == null) return RedirectToAction("Index", new { userId });
+
+            ViewBag.UserName = HttpContext.Session.GetString("UserName") ?? "Usuário";
+            ViewBag.Categories = await _categoryService.GetByUserId(userId);
+
+            var dto = new ExpensesDTO
+            {
+                UserId = userId,
+                CategoryId = expense.CategoryId,
+                Value = expense.Value,
+                TypeExit = expense.TypeExit,
+                Date = expense.Date,
+                Description = expense.Description
+            };
+
+            ViewBag.EditId = expense.Id;
+            return View(dto);
         }
         public async Task<IActionResult> Index(int userId)
         {
@@ -92,13 +114,18 @@ namespace FinaceAssistWeb.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateExpenses(ExpensesDTO dto, int id)
+        public async Task<IActionResult> Edit(ExpensesDTO dto, int id)
         {
             dto.UserId = HttpContext.Session.GetInt32("UserId") ?? 0;
             if (dto.UserId == 0) return RedirectToAction("Login", "User");
 
             if (!ModelState.IsValid)
+            {
+                ViewBag.UserName = HttpContext.Session.GetString("UserName") ?? "Usuário";
+                ViewBag.Categories = await _categoryService.GetByUserId(dto.UserId);
+                ViewBag.EditId = id;
                 return View(dto);
+            }
 
             try
             {
@@ -109,8 +136,13 @@ namespace FinaceAssistWeb.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
+                ViewBag.UserName = HttpContext.Session.GetString("UserName") ?? "Usuário";
+                ViewBag.Categories = await _categoryService.GetByUserId(dto.UserId);
+                ViewBag.EditId = id;
                 return View(dto);
             }
         }
+
+
     }
 }
