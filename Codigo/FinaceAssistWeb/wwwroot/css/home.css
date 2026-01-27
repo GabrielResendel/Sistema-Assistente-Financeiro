@@ -142,6 +142,71 @@
   margin: 0 auto;
 }
 
+/* Tabelas responsivas no mobile */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 576px) {
+  .table {
+    font-size: 0.85rem;
+  }
+
+  .table th, .table td {
+    white-space: nowrap;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .hide-mobile {
+    display: none;
+  }
+
+  .actions-buttons {
+    display: none;
+  }
+
+  .actions-dropdown {
+    display: inline-block;
+  }
+
+  .actions-cell {
+    width: 1%;
+  }
+
+  .show-mobile-actions {
+    display: inline-block;
+    margin-left: 0.5rem;
+  }
+
+  .mobile-actions-row {
+    display: table-row;
+  }
+}
+
+.actions-dropdown {
+  display: none;
+}
+
+.show-mobile-actions {
+  display: none;
+}
+
+.mobile-actions-row {
+  display: none;
+}
+
+.mobile-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.mobile-actions .btn {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+}
+
 @media (max-width: 991px) {
   .menu-open .page-content {
     margin-left: 0;

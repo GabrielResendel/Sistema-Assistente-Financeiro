@@ -82,11 +82,11 @@
                             <thead>
                                 <tr>
                                     <th>Data</th>
-                                    <th>Descrição</th>
+                                    <th class="hide-mobile">Descrição</th>
                                     <th>Categoria</th>
                                     <th>Tipo</th>
-                                    <th class="text-end">Valor</th>
-                                    <th class="text-end">Ações</th>
+                                    <th>Valor</th>
+                                    <th class="text-end d-none d-sm-table-cell">Ações</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -96,17 +96,29 @@
                                     {
                                         <tr>
                                             <td>@item.Date.ToString("dd/MM/yyyy")</td>
-                                            <td>@item.Description</td>
+                                            <td class="hide-mobile">@item.Description</td>
                                             <td>@item.Category?.Name</td>
                                             <td>@item.TypeEntry</td>
-                                            <td class="text-end">R$ @item.Value.ToString("N2")</td>
-                                            <td class="text-end">
+                                            <td class="text-end">R$ @item.Value.ToString("N2", new System.Globalization.CultureInfo("pt-BR"))</td>
+                                            <td class="text-end d-none d-sm-table-cell">
                                                 <a class="btn btn-sm btn-outline-light me-2" asp-controller="Revenues" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
                                                 <form asp-controller="Revenues" asp-action="DeleteRevenue" method="post" class="d-inline">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="id" value="@item.Id" />
                                                     <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
                                                 </form>
+                                            </td>
+                                        </tr>
+                                        <tr class="d-sm-none">
+                                            <td colspan="4">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a class="btn btn-sm btn-outline-light" asp-controller="Revenues" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                                    <form asp-controller="Revenues" asp-action="DeleteRevenue" method="post">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@item.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                     }

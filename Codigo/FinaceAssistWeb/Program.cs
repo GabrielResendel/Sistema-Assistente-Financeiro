@@ -4,6 +4,7 @@ using FinaceAssistWeb.Repository.Interface;
 using FinaceAssistWeb.Service;
 using FinaceAssistWeb.Service.Interface;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,11 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IRevenuesService, RevenuesService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IExpensesService, ExpensesService>();
+
+var culture = new CultureInfo("pt-BR");
+CultureInfo.DefaultThreadCurrentCulture = culture;
+CultureInfo.DefaultThreadCurrentUICulture = culture;
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

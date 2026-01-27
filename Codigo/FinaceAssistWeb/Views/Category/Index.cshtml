@@ -82,8 +82,8 @@
                             <thead>
                                 <tr>
                                     <th>Nome</th>
-                                    <th>Descrição</th>
-                                    <th class="text-end">Ações</th>
+                                    <th class="hide-mobile">Descrição</th>
+                                    <th class="text-end d-none d-sm-table-cell">Ações</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -92,15 +92,33 @@
                                     foreach (var item in Model)
                                     {
                                         <tr>
-                                            <td>@item.Name</td>
-                                            <td>@item.Description</td>
-                                            <td class="text-end">
+                                            <td>
+                                                <div>@item.Name</div>
+                                                @if (!string.IsNullOrWhiteSpace(item.Description))
+                                                {
+                                                    <div class="text-secondary small d-sm-none">@item.Description</div>
+                                                }
+                                            </td>
+                                            <td class="hide-mobile">@item.Description</td>
+                                            <td class="text-end d-none d-sm-table-cell">
                                                 <a class="btn btn-sm btn-outline-light me-2" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
                                                 <form asp-controller="Category" asp-action="Delete" method="post" class="d-inline">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="id" value="@item.Id" />
                                                     <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
                                                 </form>
+                                            </td>
+                                        </tr>
+                                        <tr class="d-sm-none">
+                                            <td colspan="2">
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <a class="btn btn-sm btn-outline-light" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                                                    <form asp-controller="Category" asp-action="Delete" method="post">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@item.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                     }
