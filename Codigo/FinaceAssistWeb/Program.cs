@@ -10,10 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+DotNetEnv.Env.Load();
+var connectionString = Environment.GetEnvironmentVariable("DEFAULT_CONNECTION");
 
 builder.Services.AddDbContext<ContextDb>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.")));
-
+    options.UseSqlServer(connectionString));
 builder.Services.AddSession();
 //repository
 builder.Services.AddScoped<IUserRepository, UserRepository>();

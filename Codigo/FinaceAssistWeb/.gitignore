@@ -41,6 +41,7 @@ out/
 # =========================
 # Arquivos de configuração sensíveis
 # =========================
+.env
 appsettings.Development.json
 appsettings.Production.json
 secrets.json
